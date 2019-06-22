@@ -1,0 +1,2 @@
+## Welcome to the ProtectionStones wiki!
+This Spigot plugin allows players to protect land using a block that they place down. It creates a WorldGuard region at a set radius (configurable) around where the block is placed. The plugin also allows players to add and remove people to the region, as well as set flags (defined in the config).
