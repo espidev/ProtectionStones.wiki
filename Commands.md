@@ -35,5 +35,6 @@ Some commands have extra permissions. Please be sure to check out the [[permissi
 | `/ps admin lastlogon [player]` | protectionstones.admin | Get the last time a player logged on. |
 | `/ps admin lastlogons` | protectionstones.admin | List all of the last logons of each player. |
 | `/ps admin stats [player (optional)]` | protectionstones.admin | Show some statistics of the plugin. |
+| `/ps admin recreate` | protectionstones.admin | Recreate all PS regions using radius set in config. |
 | `/ps admin fixregions` | protectionstones.admin | Use this command to correct errors for all of the PS regions in a world. Useful if you have issues with the plugin. |
 | `/ps reload` | protectionstones.admin | Reload the plugin with settings from the config. |
