@@ -6,7 +6,7 @@ The first beta of the ProtectionStones API is now available on Maven Central!
 <dependency>
   <groupId>dev.espi</groupId>
   <artifactId>protectionstones</artifactId>
-  <version>2.1.0</version>
+  <version>2.2.0</version>
 </dependency>
 ```
 
@@ -17,11 +17,13 @@ repository {
 }
 ...
 dependencies {
-    compile 'dev.espi:protectionstones:2.1.0'
+    compile 'dev.espi:protectionstones:2.2.0'
 }
 
 ```
 
 ## Documentation
+
+You can access the JavaDocs [here.](https://jdps.espi.dev)
 
 ## Getting started
