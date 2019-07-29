@@ -1,6 +1,6 @@
 ## Default Configuration (config.toml)
 
-    config_version = 6
+    config_version = 7
     uuidupdated = true
     # Please do not change the config version unless you know what you are doing!
     
@@ -37,6 +37,10 @@
         "protectionstone",
         "protectionstones"
     ]
+
+    # Whether or not to drop items on the ground if the inventory is full (ex. during /ps unclaim)
+    # If set to false, the event will be prevented from happening, and say that inventory is full
+    drop_item_when_inventory_full = true
 
 ## Default Configuration (block1.toml)
 
@@ -202,17 +206,19 @@
 
 ## Default messages.yml
     
-            cooldown: '&6Warning: &7Please wait for %time% seconds before placing again!'
+        cooldown: '&6Warning: &7Please wait for %time% seconds before placing again!'
     no_such_command: '&cNo such command. please type /ps help for more info'
     no_access: '&cYou are not allowed to do that here.'
     no_room_in_inventory: '&cYou don''t have enough room in your inventory.'
+    no_room_dropping_on_floor: '&cYou don''t have enough room in your inventory. Dropping
+    item on floor.'
     invalid_block: '&cInvalid protection block.'
     not_enough_money: '&cYou don''t have enough money! The price is %price%.'
     invalid_world: '&cInvalid world.'
     must_be_player: '&cYou must be a player to execute this command.'
     help: |-
-      &8&m=====&r PS Help &8&m=====
-      &b> &7/ps help
+    &8&m=====&r PS Help &8&m=====
+    &b> &7/ps help
     command_requires_player_name: '&cThis command requires a player name.'
     no_permission_toggle: '&cYou don''t have permission to use the toggle command.'
     no_permission_create: '&cYou don''t have permission to place a protection block.'
@@ -230,7 +236,7 @@
     no_permission_priority: '&cYou do not have permission to use the priority command.'
     no_permission_region: '&cYou do not have permission to use region commands.'
     no_permission_tp: '&cYou do not have permission to teleport to other players'' protection
-      blocks.'
+    blocks.'
     no_permission_home: '&cYou do not have permission to teleport to your protection blocks.'
     no_permission_unclaim: '&cYou do not have permission to use the unclaim command.'
     no_permission_view: '&cYou do not have permission to use the view command.'
@@ -239,179 +245,179 @@
     no_permission_sethome: '&cYou do not have permission to use the sethome command.'
     no_permission_list: '&cYou do not have permission to use the list command.'
     no_permission_list_others: '&cYou do not have permission to use the list command for
-      others.'
+    others.'
     no_permission_name: '&cYou do not have permission to use the name command.'
     no_permission_setparent: '&cYou do not have permission to use the setparent command.'
     no_permission_setparent_others: '&cYou do not have permission to inherit from regions
-      you don''t own.'
+    you don''t own.'
     psregion:
-      added_to_region: '&b%player%&7 has been added to this region.'
-      removed_from_region: '&b%player%&7 has been removed from region.'
-      not_in_region: '&cYou are not in a protection stones region!'
-      player_not_found: '&cPlayer not found.'
-      not_ps_region: '&cNot a protection stones region.'
-      region_does_not_exist: '&cRegion does not exist.'
-      no_regions_owned: '&cYou don''t own any protected regions in this world!'
-      no_region_permission: '&cYou do not have permission to do this in this region.'
-      protected: '&bThis area is now protected.'
-      no_longer_protected: '&eThis area is no longer protected.'
-      cant_protect_that: '&cYou can''t protect that area.'
-      reached_region_limit: '&cYou can not create any more protected regions.'
-      reached_per_block_region_limit: '&cYou can not create any more regions of this type.'
-      world_denied_create: '&cYou can not create protections in this world.'
-      region_overlap: '&cYou can not place a protection block here as it overlaps another
+    added_to_region: '&b%player%&7 has been added to this region.'
+    removed_from_region: '&b%player%&7 has been removed from region.'
+    not_in_region: '&cYou are not in a protection stones region!'
+    player_not_found: '&cPlayer not found.'
+    not_ps_region: '&cNot a protection stones region.'
+    region_does_not_exist: '&cRegion does not exist.'
+    no_regions_owned: '&cYou don''t own any protected regions in this world!'
+    no_region_permission: '&cYou do not have permission to do this in this region.'
+    protected: '&bThis area is now protected.'
+    no_longer_protected: '&eThis area is no longer protected.'
+    cant_protect_that: '&cYou can''t protect that area.'
+    reached_region_limit: '&cYou can not create any more protected regions.'
+    reached_per_block_region_limit: '&cYou can not create any more regions of this type.'
+    world_denied_create: '&cYou can not create protections in this world.'
+    region_overlap: '&cYou can not place a protection block here as it overlaps another
         region.'
-      region_too_close: '&cYour protection block must be a minimum of %num% blocks from
+    region_too_close: '&cYour protection block must be a minimum of %num% blocks from
         the edge of other regions!'
-      cant_teleport: '&cYour teleportation was blocked by a protection region!'
-      specify_id_instead_of_alias: |-
+    cant_teleport: '&cYour teleportation was blocked by a protection region!'
+    specify_id_instead_of_alias: |-
         &7There were multiple regions found with this name! Please use an ID instead.
-         Regions with this name: &b%regions%
+        Regions with this name: &b%regions%
     toggle:
-      help: '&b> &7/ps toggle'
-      help_desc: Use this command to turn on or off placement of protection blocks.
-      toggle_on: '&bProtection block placement turned on.'
-      toggle_off: '&bProtection block placement turned off.'
+    help: '&b> &7/ps toggle'
+    help_desc: Use this command to turn on or off placement of protection blocks.
+    toggle_on: '&bProtection block placement turned on.'
+    toggle_off: '&bProtection block placement turned off.'
     count:
-      count_help: '&b> &7/ps count [player (optional)]'
-      count_help_desc: Count the number of regions you own or another player.
-      personal_region_count: '&7Your region count in this world: &b%num%'
-      other_region_count: '&7%player%''s region count in this world: &b%num%'
+    count_help: '&b> &7/ps count [player (optional)]'
+    count_help_desc: Count the number of regions you own or another player.
+    personal_region_count: '&7Your region count in this world: &b%num%'
+    other_region_count: '&7%player%''s region count in this world: &b%num%'
     flag:
-      help: '&b> &7/ps flag [flagname] [value|null|default]'
-      help_desc: Use this command to set a flag in your protected region.
-      flag_set: '&b%flag%&7 flag has been set.'
-      flag_not_set: '&b%flag%&7 flag has &cnot&7 been set. Check your values again.'
+    help: '&b> &7/ps flag [flagname] [value|null|default]'
+    help_desc: Use this command to set a flag in your protected region.
+    flag_set: '&b%flag%&7 flag has been set.'
+    flag_not_set: '&b%flag%&7 flag has &cnot&7 been set. Check your values again.'
     visibility:
-      hide_help: '&b> &7/ps hide'
-      hide_help_desc: Use this command to hide or unhide your protection block.
-      unhide_help: '&b> &7/ps unhide'
-      unhide_help_desc: Use this command to hide or unhide your protection block.
-      already_not_hidden: '&7The protection stone doesn''t appear hidden...'
-      already_hidden: '&7The protection stone appears to already be hidden...'
+    hide_help: '&b> &7/ps hide'
+    hide_help_desc: Use this command to hide or unhide your protection block.
+    unhide_help: '&b> &7/ps unhide'
+    unhide_help_desc: Use this command to hide or unhide your protection block.
+    already_not_hidden: '&7The protection stone doesn''t appear hidden...'
+    already_hidden: '&7The protection stone appears to already be hidden...'
     info:
-      help: '&b> &7/ps info members|owners|flags'
-      help_desc: Use this command inside a ps region to see more information about it.
-      header: '&8&m=====&r PS Info &8&m====='
-      members: '&9Members: &7'
-      no_members: '&c(no members)'
-      owners: '&9Owners: &7'
-      no_owners: '&c(no owners)'
-      flags: '&9Flags: &7'
-      region: '&9Region: &b'
-      priority: '&9Priority: &b'
-      parent: '&9Parent: &b'
-      bounds: '&9Bounds: &b'
+    help: '&b> &7/ps info members|owners|flags'
+    help_desc: Use this command inside a ps region to see more information about it.
+    header: '&8&m=====&r PS Info &8&m====='
+    members: '&9Members: &7'
+    no_members: '&c(no members)'
+    owners: '&9Owners: &7'
+    no_owners: '&c(no owners)'
+    flags: '&9Flags: &7'
+    region: '&9Region: &b'
+    priority: '&9Priority: &b'
+    parent: '&9Parent: &b'
+    bounds: '&9Bounds: &b'
     priority:
-      help: '&b> &7/ps priority [number|null]'
-      help_desc: Use this command to set your region's priority.
-      info: '&7Priority: %priority%'
-      set: '&ePriority has been set.'
-      error: '&cError parsing input, check it again?'
+    help: '&b> &7/ps priority [number|null]'
+    help_desc: Use this command to set your region's priority.
+    info: '&7Priority: %priority%'
+    set: '&ePriority has been set.'
+    error: '&cError parsing input, check it again?'
     region:
-      help: '&b> &7/ps region [list|remove|disown] [playername]'
-      help_desc: Use this command to find information or edit other players' (or your
+    help: '&b> &7/ps region [list|remove|disown] [playername]'
+    help_desc: Use this command to find information or edit other players' (or your
         own) protected regions.
-      not_found_for_player: '&7No regions found for %player% in this world.'
-      list: '&7%player%''s regions in this world: &b%regions%'
-      remove: '&e%player%''s regions have been removed in this world.'
-      error_search: '&cError while searching for %player%''s regions. Please make sure
+    not_found_for_player: '&7No regions found for %player% in this world.'
+    list: '&7%player%''s regions in this world: &b%regions%'
+    remove: '&e%player%''s regions have been removed in this world.'
+    error_search: '&cError while searching for %player%''s regions. Please make sure
         you have entered the correct name.'
     tp:
-      help: '&b> &7/ps tp [player] [num]'
-      help_desc: Teleports you to one of a given player's regions.
-      number_above_zero: '&cPlease enter a number above 0.'
-      valid_number: '&cPlease enter a valid number.'
-      only_has_regions: '&c%player% only has %num% protected regions in this world!'
-      tping: '&aTeleporting...'
-      error_name: '&cError in teleporting to protected region! (parsing WG region name
+    help: '&b> &7/ps tp [player] [num]'
+    help_desc: Teleports you to one of a given player's regions.
+    number_above_zero: '&cPlease enter a number above 0.'
+    valid_number: '&cPlease enter a valid number.'
+    only_has_regions: '&c%player% only has %num% protected regions in this world!'
+    tping: '&aTeleporting...'
+    error_name: '&cError in teleporting to protected region! (parsing WG region name
         error)'
-      error_tp: '&cError in finding the region to teleport to!'
-      in_seconds: '&7Teleporting in &b%seconds%&7 seconds.'
-      cancelled_moved: '&cTeleport cancelled. You moved!'
+    error_tp: '&cError in finding the region to teleport to!'
+    in_seconds: '&7Teleporting in &b%seconds%&7 seconds.'
+    cancelled_moved: '&cTeleport cancelled. You moved!'
     home:
-      help: '&b> &7/ps home [name/id]'
-      help_desc: Teleports you to one of your protected regions.
+    help: '&b> &7/ps home [name/id]'
+    help_desc: Teleports you to one of your protected regions.
     unclaim:
-      help: '&b> &7/ps unclaim'
-      help_desc: Use this command to pickup a placed protection stone and remove the region.
+    help: '&b> &7/ps unclaim'
+    help_desc: Use this command to pickup a placed protection stone and remove the region.
     view:
-      help: '&b> &7/ps view'
-      help_desc: Use this command to view the borders of a protected region.
-      cooldown: '&cPlease wait a while before using /ps view again.'
-      generating: '&7Generating border...'
-      generate_done: '&aDone! The border will disappear after 30 seconds!'
-      removing: |-
+    help: '&b> &7/ps view'
+    help_desc: Use this command to view the borders of a protected region.
+    cooldown: '&cPlease wait a while before using /ps view again.'
+    generating: '&7Generating border...'
+    generate_done: '&aDone! The border will disappear after 30 seconds!'
+    removing: |-
         &bRemoving border...
         &aIf you still see ghost blocks, relog!
     admin:
-      help: |-
+    help: |-
         &b> &7/ps admin { version | hide | unhide | cleanup | flag |
-        &7         lastlogon | lastlogons | stats | fixregions }
-      help_desc: This is an admin command showing different stats and allowing to override
+        &7         lastlogon | lastlogons | stats | recreate | fixregions }
+    help_desc: This is an admin command showing different stats and allowing to override
         other player's regions.
-      cleanup_help: '&b> &7/ps admin cleanup [remove|disown] [days] [world (console)]'
-      cleanup_header: |-
+    cleanup_help: '&b> &7/ps admin cleanup [remove|disown] [days] [world (console)]'
+    cleanup_header: |-
         &eCleanup %arg% %days% days
         ================
-      cleanup_footer: |-
+    cleanup_footer: |-
         &e================
         Completed %arg% cleanup.
-      hide_toggled: '&eAll protection stones have been %message% in this world.'
-      last_logon: '&e%player% last played %days% days ago.'
-      is_banned: '&e%player% is banned.'
-      error_parsing: '&cError parsing days, are you sure it is a number?'
-      console_world: '&cPlease specify the world as the last parameter.'
-      lastlogons_header: |-
+    hide_toggled: '&eAll protection stones have been %message% in this world.'
+    last_logon: '&e%player% last played %days% days ago.'
+    is_banned: '&e%player% is banned.'
+    error_parsing: '&cError parsing days, are you sure it is a number?'
+    console_world: '&cPlease specify the world as the last parameter.'
+    lastlogons_header: |-
         &e%days% Days Plus:
         ================
-      lastlogons_line: '&e%player% %time% days'
-      lastlogons_footer: |-
+    lastlogons_line: '&e%player% %time% days'
+    lastlogons_footer: |-
         &e================
         %count% Total Players Shown
         %checked% Total Players Checked
-      flag_help: '&b> &7/ps admin flag [world] [flagname] [value|null|default]'
+    flag_help: '&b> &7/ps admin flag [world] [flagname] [value|null|default]'
     reload:
-      help: '&b> &7/ps reload'
-      help_desc: Reload settings from the config.
-      start: '&bReloading config...'
-      complete: '&bCompleted config reload!'
+    help: '&b> &7/ps reload'
+    help_desc: Reload settings from the config.
+    start: '&bReloading config...'
+    complete: '&bCompleted config reload!'
     addremove:
-      help: '&b> &7/ps add|remove [playername]'
-      help_desc: Use this command to add or remove a member of your protected region.
-      owner_help: '&b> &7/ps addowner|removeowner [playername]'
-      owner_help_desc: Use this command to add or remove an owner of your protected region.
+    help: '&b> &7/ps add|remove [playername]'
+    help_desc: Use this command to add or remove a member of your protected region.
+    owner_help: '&b> &7/ps addowner|removeowner [playername]'
+    owner_help_desc: Use this command to add or remove an owner of your protected region.
     get:
-      help: '&b> &7/ps get [block]'
-      help_desc: Use this command to get or purchase a protection block.
-      gotten: '&bAdded protection block to inventory!'
+    help: '&b> &7/ps get [block]'
+    help_desc: Use this command to get or purchase a protection block.
+    gotten: '&bAdded protection block to inventory!'
     give:
-      help: '&b> &7/ps give [block] [player]'
-      help_desc: Use this command to give a player a protection block.
-      given: '&7Gave &b%block%&7 to &b%player%&7.'
-      no_inventory_room: '&cThe player does not have enough inventory room.'
+    help: '&b> &7/ps give [block] [player]'
+    help_desc: Use this command to give a player a protection block.
+    given: '&7Gave &b%block%&7 to &b%player%&7.'
+    no_inventory_room: '&cThe player does not have enough inventory room.'
     sethome:
-      help: '&b> &7/ps sethome'
-      help_desc: Use this command to set the home of a region to where you are right now.
-      set: '&7The home for &b%psid%&7 has been set to your location.'
+    help: '&b> &7/ps sethome'
+    help_desc: Use this command to set the home of a region to where you are right now.
+    set: '&7The home for &b%psid%&7 has been set to your location.'
     list:
-      help: '&b> &7/ps list [player (optional)]'
-      help_desc: Use this command to list the regions you, or another player owns.
-      header: '&8&m=====&r %player%''s Regions &8&m====='
-      owner: '&7Owner of:'
-      member: '&7Member of:'
+    help: '&b> &7/ps list [player (optional)]'
+    help_desc: Use this command to list the regions you, or another player owns.
+    header: '&8&m=====&r %player%''s Regions &8&m====='
+    owner: '&7Owner of:'
+    member: '&7Member of:'
     name:
-      help: '&b> &7/ps name [name|none]'
-      help_desc: Use this command to give a nickname to your region, to make identifying
+    help: '&b> &7/ps name [name|none]'
+    help_desc: Use this command to give a nickname to your region, to make identifying
         your region easier.
-      removed: '&7Removed the name for %id%.'
-      set_name: '&7Set the name of %id% to &b%name%&7.'
-      taken: '&7The region name &b%name%&7 has already been taken! Try another one.'
+    removed: '&7Removed the name for %id%.'
+    set_name: '&7Set the name of %id% to &b%name%&7.'
+    taken: '&7The region name &b%name%&7 has already been taken! Try another one.'
     setparent:
-      help: '&b> &7/ps setparent [region|none]'
-      help_desc: Use this command to allow this region to inherit properties from another
+    help: '&b> &7/ps setparent [region|none]'
+    help_desc: Use this command to allow this region to inherit properties from another
         region (owners, members, flags, etc.).
-      success: '&7Successfully set the parent of &b%id%&7 to &b%parent%&7.'
-      success_remove: '&7Successfully removed the parent of &b%id%&7.'
-      circular_inheritance: '&cDetected circular inheritance (the parent already inherits
+    success: '&7Successfully set the parent of &b%id%&7 to &b%parent%&7.'
+    success_remove: '&7Successfully removed the parent of &b%id%&7.'
+    circular_inheritance: '&cDetected circular inheritance (the parent already inherits
         from this region?). Parent not set.'
