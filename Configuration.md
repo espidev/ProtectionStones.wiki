@@ -1,6 +1,6 @@
 ## Default Configuration (config.toml)
 
-        config_version = 8
+    config_version = 8
     uuidupdated = true
     # Please do not change the config version unless you know what you are doing!
     
