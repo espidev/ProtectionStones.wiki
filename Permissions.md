@@ -4,6 +4,7 @@ By default, no permissions are given (except for op).
 |------------|-------------|:-:|
 | protectionstones.create | Protect a region by placing a ProtectionStones block. | Yes |
 | protectionstones.destroy | Allow players to remove their own protected regions (block break). | Yes |
+| protectionstones.merge | Allow players to merge their regions with other regions they own. | Yes |
 | protectionstones.unclaim | Allow players to unclaim their region using /ps unclaim. | Yes |
 | protectionstones.view | Allows players the use of /ps view. | Yes |
 | protectionstones.info | Allows players the use of /ps info. | Yes |
