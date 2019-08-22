@@ -1,6 +1,6 @@
 ## Default Configuration (config.toml)
 
-    config_version = 8
+    config_version = 9
     uuidupdated = true
     # Please do not change the config version unless you know what you are doing!
     
@@ -47,6 +47,13 @@
     # Set the number of regions of non-adjacent regions with the permission protectionstones.region.adjacent.x (default is 1, -1 to bypass)
     # Also can bypass with protectionstones.admin
     regions_must_be_adjacent = false
+    
+    # Whether or not to give players the option to merge new regions with ones they already own (overlapping)
+    # to create a new large region. Can merge any regions with protectionstones.admin
+    # Requires the permission protectionstones.merge to use (with /ps merge)
+    # Note: Due to the limitations of WorldGuard, merged regions will ignore y_radius and go from bedrock to sky
+    # since polygon regions can only be 2D, not 3D
+    allow_merging_regions = true
 
 ## Default Configuration (block1.toml)
 
@@ -87,6 +94,7 @@
     
         # Protection radius of block
         # Set y_radius to -1 if you want it to protect from sky to bedrock. If this doesn't appear to work set it to 256.
+        # Turn "allow_merging_regions" in config.toml to false if editing the y_radius to not be -1
         x_radius = 64
         y_radius = -1
         z_radius = 64
@@ -107,6 +115,7 @@
         # Can use -g [group] before the flag to set group flags (ex. -g members pvp deny).
         flags = [
             "pvp deny",
+            "tnt deny",
             "greeting &lEntering &b&l%player%'s &f&lprotected area",
             "farewell &lLeaving &b&l%player%'s &f&lprotected area",
             "greeting-title Entering &b%player%'s &fprotected area",
@@ -114,9 +123,8 @@
             "creeper-explosion deny",
         ]
     
-        # List all the flags that can be set by region owners. Separate them with a comma, no space.
+        # List all the flags that can be set by region owners.
         allowed_flags = [
-            "use",
             "pvp",
             "greeting",
             "greeting-title",
@@ -131,6 +139,10 @@
     
         # Whether or not to allow creation of regions that overlap other regions you don't own
         allow_overlap_unowned_regions = false
+    
+        # Whether or not to allow this regions created with this block to merge with other regions
+        # allow_merging_regions must be set to true in config.toml
+        allow_merging = true
     
     [block_data]
         # Name given to protection block when obtained with /ps give or /ps get
@@ -281,6 +293,7 @@
     no_permission_setparent: '&cYou do not have permission to use the setparent command.'
     no_permission_setparent_others: '&cYou do not have permission to inherit from regions
       you don''t own.'
+    no_permission_merge: '&cYou do not have permission to use /ps merge.'
     psregion:
       added_to_region: '&b%player%&7 has been added to this region.'
       removed_from_region: '&b%player%&7 has been removed from region.'
@@ -306,6 +319,8 @@
          Regions with this name: &b%regions%
       region_not_adjacent: '&cYou''ve passed the limit of non-adjacent regions! Try putting
         your protection block closer to other regions you already own.'
+      not_overlapping: '&cThese regions don''t overlap each other!'
+      multi_region_does_not_exist: One of these regions don't exist!
     toggle:
       help: '&b> &7/ps toggle'
       help_desc: Use this command to turn on or off placement of protection blocks.
@@ -469,3 +484,15 @@
       success_remove: '&7Successfully removed the parent of &b%id%&7.'
       circular_inheritance: '&cDetected circular inheritance (the parent already inherits
         from this region?). Parent not set.'
+    merge:
+      help: '&b> &7/ps merge'
+      help_desc: Use this command to merge the region you are in with other overlapping
+        regions.
+      disabled: Merging regions is disabled in the config!
+      merged: '&bRegions were successfully merged!'
+      header: '&8&m=====&r Merge %region% (click to merge) &8&m====='
+      warning: '&7Note: This will delete all of the settings for the current region!'
+      not_allowed: '&cYou are not allowed to merge this protection region type.'
+      into: '&bThis region overlaps other regions you can merge into!'
+      no_region: '&7There are no overlapping regions to merge into.'
+      click_to_merge: Click to merge with %region%!
