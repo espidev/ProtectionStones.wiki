@@ -22,6 +22,7 @@ Some commands have extra permissions. Please be sure to check out the [[permissi
 | `/ps region [list\|remove\|disown]` | protectionstones.region | This is an administrative command, not recommended to be given to players. Use this command to find information or edit other players' (or your own) protected regions. |
 | `/ps list [playername (optional)]` | protectionstones.list | List the regions you or another player owns. |
 | `/ps count [playername (optional)]` | protectionstones.count | Count the number you or another player owns. |
+| `/ps merge` | protectionstones.merge | Merge the region you are in into a neighbouring region. |
 
 ## Admin Commands
 
