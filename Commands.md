@@ -28,6 +28,7 @@ Some commands have extra permissions. Please be sure to check out the [[permissi
 
 | Command | Permission | Description |
 | --------------- |:-----------:|:-----------|
+| `/ps admin help` | protectionstones.admin | Shows the help menu. |
 | `/ps admin version` | protectionstones.admin | Show the version number of the plugin. |
 | `/ps admin hide\|unhide` | protectionstones.admin | Hide or unhide all of the protection stone blocks in the world you are in. |
 | `/ps admin cleanup remove [days] [world (console)]` | protectionstones.admin | Remove inactive players that haven't joined within the last [days] days from protected regions in the world you are in (or specified). Then, remove any regions with no owners left. |
@@ -37,5 +38,7 @@ Some commands have extra permissions. Please be sure to check out the [[permissi
 | `/ps admin lastlogons` | protectionstones.admin | List all of the last logons of each player. |
 | `/ps admin stats [player (optional)]` | protectionstones.admin | Show some statistics of the plugin. |
 | `/ps admin recreate` | protectionstones.admin | Recreate all PS regions using radius set in config. |
+| `/ps admin forcemerge [world]` | protectionstones.admin | Merge overlapping PS regions together if they have the same owners, members and flags. |
+| `/ps admin changeblock [world] [fromblock] [toblock]` | protectionstones.admin | Change all of the PS blocks of a block type to a different block. Both blocks must be configured in config. |
 | `/ps admin fixregions` | protectionstones.admin | Use this command to correct errors for all of the PS regions in a world. Useful if you have issues with the plugin. |
 | `/ps reload` | protectionstones.admin | Reload the plugin with settings from the config. |
