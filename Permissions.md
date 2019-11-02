@@ -29,6 +29,8 @@ By default, no permissions are given (except for op).
 | protectionstones.owners | Allows players to add or remove region owners. Allows players to use /ps info owners command. | Yes |
 | protectionstones.members | Allows players to add or remove region members. Allows players to use /ps info members command. | Yes |
 | protectionstones.flags | Allows players to set their region flags. | Yes |
+| protectionstones.buysell | Allows players to use /ps buy and /ps sell. | Yes |
+| protectionstones.rent | Allows players to use /ps rent. | Yes |
 | protectionstones.toggle | Allows players to toggle ProtectionStones placement. | No |
 | protectionstones.region | Allows players to use the /ps region commands. | No |
 | protectionstones.adjacent.x | Sets the number of non-adjacent regions players can have if "regions_must_be_adjacent" is true. Unlimited with -1. | |
