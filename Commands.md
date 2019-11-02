@@ -8,6 +8,9 @@ Some commands have extra permissions. Please be sure to check out the [[permissi
 | `/ps add\|remove [playername]` | protectionstones.members | Use this command to add or remove a member of your protected region. |
 | `/ps addowner\|removeowner [playername]` | protectionstones.owners | Use this command to add or remove an owner of your protected region. |
 | `/ps flag [flag] [value\|null\|default]` | protectionstones.flags | Allows players to set their region flags. |
+| `/ps rent [lease|rent|stopleasing|stoprenting]` | protectionstones.rent | Allows players to lease out their own regions, and rent other regions. |
+| `/ps buy` | protectionstones.buysell | Buy the region you are currently in. |
+| `/ps sell [price|stop]` | protectionstones.buysell | Sell the region you are currently in. | 
 | `/ps hide` | protectionstones.hide | Use this command to hide your protectionstones block. |
 | `/ps unhide` | protectionstones.unhide | Use this command to unhide your protectionstones block. |
 | `/ps setparent [region\|none]` | protectionstones.setparent | Set the region you are in to inherit properties from another region you own [[https://worldguard.enginehub.org/en/latest/regions/priorities/]] |
@@ -39,6 +42,6 @@ Some commands have extra permissions. Please be sure to check out the [[permissi
 | `/ps admin stats [player (optional)]` | protectionstones.admin | Show some statistics of the plugin. |
 | `/ps admin recreate` | protectionstones.admin | Recreate all PS regions using radius set in config. |
 | `/ps admin forcemerge [world]` | protectionstones.admin | Merge overlapping PS regions together if they have the same owners, members and flags. |
-| `/ps admin changeblock [world] [fromblock] [toblock]` | protectionstones.admin | Change all of the PS blocks of a block type to a different block. Both blocks must be configured in config. |
+| `/ps admin changeblock [world] [fromblockalias] [toblockalias]` | protectionstones.admin | Change all of the PS blocks of a block type to a different block. Both blocks must be configured in config. |
 | `/ps admin fixregions` | protectionstones.admin | Use this command to correct errors for all of the PS regions in a world. Useful if you have issues with the plugin. |
 | `/ps reload` | protectionstones.admin | Reload the plugin with settings from the config. |
