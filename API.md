@@ -17,7 +17,7 @@ repository {
 }
 ...
 dependencies {
-    compile 'dev.espi:protectionstones:2.5.0'
+    compile 'dev.espi:protectionstones:2.6.0'
 }
 
 ```
