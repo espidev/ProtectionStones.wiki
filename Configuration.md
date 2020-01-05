@@ -1,8 +1,8 @@
 ## Default Configuration (config.toml)
 
-    config_version = 11
-    uuidupdated = true
     # Please do not change the config version unless you know what you are doing!
+    config_version = 12
+    uuidupdated = true
     
     # ---------------------------------------------------------------------------------------
     # Protection Stones Config
@@ -11,7 +11,6 @@
     # Does your config look messy? It's probably because of gradual config updates. Consider using the default configs.
     # If you need the default configs again, you can get it from here: https://github.com/espidev/ProtectionStones/tree/master/src/main/resources
     # ---------------------------------------------------------------------------------------
-    
     
     # Cooldown between placing protection blocks (in seconds). -1 to disable.
     placing_cooldown = -1
@@ -51,14 +50,31 @@
     # Whether or not to give players the option to merge new regions with ones they already own (overlapping)
     # to create a new large region. Can merge any regions with protectionstones.admin
     # Requires the permission protectionstones.merge to use (with /ps merge)
-    # Note: Due to the limitations of WorldGuard, merged regions will ignore y_radius and go from bedrock to sky
+    # NOTE: Due to the limitations of WorldGuard, merged regions will ignore y_radius and go from bedrock to sky
     # since polygon regions can only be 2D, not 3D
     allow_merging_regions = true
     
     # Whether or not to allow merged regions to have holes in them (merging a bunch of regions in a circle with the inside not protected).
-    # Set to false if you don't want unprotected holes (useful if you don't want players surrounding other players' regions)
     # This is only checked during the merge process, it will not unmerge regions with holes already.
     allow_merging_holes = true
+    
+    [economy]
+        # Set limits on the price for renting. Set to -1 to disable.
+        max_rent_price = -1.0
+        min_rent_price = 1.0
+    
+        # Set limits on the period between rent payments, in seconds (86400 seconds = 1 day). Set to -1 to disable.
+        max_rent_period = -1
+        min_rent_period = 1
+    
+        # Set taxes on regions. (THIS FEATURE IS STILL BEING DEVELOPED, ONLY USE FOR TESTING!)
+        # Taxes are configured in each individual block config.
+        # Whether or not to enable the tax command.
+        tax_enabled = false
+    
+        # Notify players of outstanding tax payments for the regions they own.
+        tax_message_on_join = true
+
 
 ## Default Configuration (block1.toml)
 
@@ -158,6 +174,10 @@
             "ps-rent-period",
             "ps-rent-last-paid",
             "ps-for-sale",
+            "ps-rent-settings",
+            "ps-tax-payments-due",
+            "ps-tax-last-payment-added",
+            "ps-tax-autopayer"
         ]
     
         # Default priority type for this block type protection stone
@@ -200,6 +220,20 @@
         ]
         # Amount of the protection item to give when crafted
         recipe_amount = 1
+    
+    [economy]
+        # Taxes must be enabled in config.toml first (tax-enabled)
+        # The amount to tax the region per tax cycle.
+        tax_amount = 0.0
+    
+        # The amount of seconds between tax cycles. Set to -1 to disable taxes.
+        tax_period = -1
+    
+        # Amount of time to pay taxes in seconds after tax cycle before there is punishment.
+        tax_payment_time = 86400
+    
+        # Automatically set the player that created the region as the taxpayer.
+        start_with_tax_autopay = true
     
     [behaviour]
         # Hide protection stone right away when placed?
@@ -281,8 +315,6 @@
         ]
 
 
-
-
 ## Default messages.yml
     
     cooldown: '&6Warning: &7Please wait for %time% seconds before placing again!'
@@ -293,6 +325,7 @@
       item on floor.'
     invalid_block: '&cInvalid protection block.'
     not_enough_money: '&cYou don''t have enough money! The price is %price%.'
+    paid_money: '&bYou''ve paid $%price%.'
     invalid_world: '&cInvalid world.'
     must_be_player: '&cYou must be a player to execute this command.'
     go_back_page: Go back a page.
@@ -312,8 +345,11 @@
     no_permission_count_others: '&cYou do not have permission to use that command.'
     no_permission_flags: '&cYou do not have permission to use flag commands.'
     no_permission_per_flag: '&cYou do not have permission to use that flag.'
+    no_permission_rent: '&cYou do not have permission for renting.'
+    no_permission_tax: '&cYou do not have permission to use the tax command.'
+    no_permission_buysell: '&cYou do not have permission to buy and sell regions.'
     no_permission_unhide: '&cYou do not have permission to unhide protection blocks.'
-    no_permission_hide: '&c You do not have permission to hide protection blocks.'
+    no_permission_hide: '&cYou do not have permission to hide protection blocks.'
     no_permission_info: '&cYou do not have permission to use the region info command.'
     no_permission_priority: '&cYou do not have permission to use the priority command.'
     no_permission_region: '&cYou do not have permission to use region commands.'
@@ -345,8 +381,9 @@
       protected: '&bThis area is now protected.'
       no_longer_protected: '&eThis area is no longer protected.'
       cant_protect_that: '&cYou can''t protect that area.'
-      reached_region_limit: '&cYou can not create any more protected regions.'
-      reached_per_block_region_limit: '&cYou can not create any more regions of this type.'
+      reached_region_limit: '&cYou can not have any more protected regions (%limit%).'
+      reached_per_block_region_limit: '&cYou can not have any more regions of this type
+        (%limit%).'
       world_denied_create: '&cYou can not create protections in this world.'
       region_overlap: '&cYou can not place a protection block here as it overlaps another
         region.'
@@ -366,6 +403,7 @@
       not_owner: '&cYou are not an owner of this region!'
       cannot_merge_rented_region: '&cCannot merge regions because region %region% is in
         the process of being rented out!'
+      no_permission_region_type: '&cYou do not have permission to have this region type.'
     toggle:
       help: '&b> &7/ps toggle'
       help_desc: Use this command to turn on or off placement of protection blocks.
@@ -390,6 +428,65 @@
       hover_change_group: Click to set this flag to apply to only %group%.
       hover_change_group_null: '&cYou must set this flag to a value before changing the
         group.'
+    rent:
+      help: '&b> &7/ps rent'
+      help_desc: Use this command to manage rents (buying and selling).
+      help_header: '&8&m=====&r Rent Help &8&m====='
+      already_renting: '&cThe region is already being rented out! You must stop leasing
+        the region first.'
+      not_rented: '&cThis region is not being rented.'
+      lease_success: |-
+        &bRegion leasing terms set:
+        &bPrice: &7%price%
+        &bPayment Term: &7%period%
+      stopped: '&bLeasing stopped.'
+      evicted: '&7Evicted tenant %tenant%.'
+      not_renting: '&cThis region is not being rented out to tenants.'
+      paid_landlord: '&b%tenant%&7 has paid &b%price%&7 for renting out &b%region%&7.'
+      paid_tenant: '&7Paid &b%price%&7 to &b%landlord%&7 for region &b%region%&7.'
+      renting_landlord: '&b%player%&7 is now renting out region &b%region%&7.'
+      renting_tenant: '&7You are now renting out region &b%region%&7 for &b%price%&7 per
+        &b%period%&7.'
+      not_tenant: '&cYou are not the tenant of this region!'
+      tenant_stopped_landlord: '&b%player%&7 has stopped renting out region &b%region%&7.
+        It is now available for others to rent.'
+      tenant_stopped_tenant: '&bYou have stopped renting out region %region%.'
+      being_sold: '&cThe region is being sold! Do /ps sell stop first.'
+      evict_no_money_tenant: '&7You have been &cevicted&7 from region &b%region%&7 because
+        you do not have enough money (%price%) to pay for rent.'
+      evict_no_money_landlord: '&b%tenant%&7 has been &cevicted&7 from region &b%region%&7
+        because they are unable to afford rent.'
+      cannot_rent_own_region: '&cYou cannot rent your own region!'
+      reached_limit: '&cYou''ve reached the limit of regions you are allowed to rent!'
+      price_too_low: '&cThe rent price is too low (must be larger than %price%).'
+      price_too_high: '&cThe rent price is too high (must be lower than %price%).'
+      period_too_short: '&cThe rent period is too short (must be longer than %period%
+        seconds).'
+      period_too_long: '&cThe rent period is too long (must be shorter than %period% seconds).'
+      period_invalid: '&cInvalid period format! Example: 24h for once a day.'
+    tax:
+      help: '&b> &7/ps tax'
+      help_desc: Use this command to manage and pay taxes.
+      help_header: '&8&m=====&r Taxes Help &8&m====='
+      disabled_region: '&cTaxes are disabled for this region.'
+      set_as_autopayer: '&7Taxes for region &b%region%&7 will now be automatically paid
+        by you.'
+      set_no_autopayer: '&7Taxes for region &b%region%&7 now have to be manually paid
+        for.'
+      paid: '&7Paid &b$%amount%&7 in taxes for region &b%region%&7.'
+      info_header: '&8&m=====&r Tax Info &8&m====='
+    buy:
+      help: '&b> &7/ps buy'
+      help_desc: Buy the region you are currently in.
+      not_for_sale: '&cThis region is not for sale.'
+      stop_sell: '&7The region is now not for sale.'
+      sold_buyer: '&7Bought region &b%region%&7 for &b%price%&7 from &b%player%&7.'
+      sold_seller: '&7Sold region &b%region%&7 for &b%price%&7 to &b%player%&7.'
+    sell:
+      help: '&b> &7/ps sell [price|stop]'
+      help_desc: Sell the region you are currently in.
+      rented_out: '&cThe region is being rented out! You must stop renting it out to sell.'
+      for_sale: '&7The region is now for sale for &b%price%&7.'
     visibility:
       hide_help: '&b> &7/ps hide'
       hide_help_desc: Use this command to hide or unhide your protection block.
@@ -401,6 +498,9 @@
       help: '&b> &7/ps info members|owners|flags'
       help_desc: Use this command inside a ps region to see more information about it.
       header: '&8&m=====&r PS Info &8&m====='
+      type: '&9Type: &7'
+      may_be_merged: (may be merged with other types)
+      merged: '&9Merged regions: &7'
       members: '&9Members: &7'
       no_members: '&c(no members)'
       owners: '&9Owners: &7'
@@ -410,9 +510,6 @@
       priority: '&9Priority: &b'
       parent: '&9Parent: &b'
       bounds: '&9Bounds: &b'
-      type: '&9Type: &7'
-      may_be_merged: (may be merged with other types)
-      merged: '&9Merged regions: &7'
       seller: '&9Seller: &7'
       price: '&9Price: &7'
       tenant: '&9Tenant: &7'
@@ -468,7 +565,6 @@
     admin:
       help: '&b> &7/ps admin'
       help_desc: Do /ps admin help for more information.
-      cleanup_help: '&b> &7/ps admin cleanup [remove|disown] [days] [world (console)]'
       cleanup_header: |-
         &eCleanup %arg% %days% days
         ================
@@ -488,9 +584,6 @@
         &e================
         %count% Total Players Shown
         %checked% Total Players Checked
-      flag_help: '&b> &7/ps admin flag [world] [flagname] [value|null|default]'
-      changeblock_help: '&b> &7/ps admin changeblock [world] [oldtype] [newtype]'
-      forcemerge_help: '&b> &7/ps admin forcemerge [world]'
     reload:
       help: '&b> &7/ps reload'
       help_desc: Reload settings from the config.
@@ -552,46 +645,3 @@
       no_region: '&7There are no overlapping regions to merge into.'
       click_to_merge: Click to merge with %region%!
       auto_merged: '&7Region automatically merged with &b%region%&7.'
-    paid_money: '&bYou''ve paid $%price%.'
-    no_permission_rent: '&cYou do not have permission for renting.'
-    no_permission_buysell: '&cYou do not have permission to buy and sell regions.'
-    rent:
-      help: '&b> &7/ps rent'
-      help_desc: Use this command to manage rents (buying and selling).
-      help_header: '&8&m=====&r Rent Help &8&m====='
-      already_renting: '&cThe region is already being rented out! You must stop leasing
-        the region first.'
-      not_rented: '&cThis region is not being rented.'
-      lease_success: |-
-        &bRegion leasing terms set:
-        &bPrice: &7%price%
-        &bPayment Term: &7%period%
-      stopped: '&bLeasing stopped.'
-      evicted: '&7Evicted tenant %tenant%.'
-      not_renting: '&cThis region is not being rented out to tenants.'
-      paid_landlord: '&b%tenant%&7 has paid &b%price%&7 for renting out &b%region%&7.'
-      paid_tenant: '&7Paid &b%price%&7 to &b%landlord%&7 for region &b%region%&7.'
-      renting_landlord: '&b%player%&7 is now renting out region &b%region%&7.'
-      renting_tenant: '&7You are now renting out region &b%region%&7 for &b%price%&7 per
-        &b%period%&7.'
-      not_tenant: '&cYou are not the tenant of this region!'
-      tenant_stopped_landlord: '&b%player%&7 has stopped renting out region &b%region%&7.
-        It is now available for others to rent.'
-      tenant_stopped_tenant: '&bYou have stopped renting out region %region%.'
-      being_sold: '&cThe region is being sold! Do /ps sell stop first.'
-      evict_no_money_tenant: '&7You have been &cevicted&7 from region &b%region%&7 because
-        you do not have enough money (%price%) to pay for rent.'
-      evict_no_money_landlord: '&b%tenant%&7 has been &cevicted&7 from region &b%region%&7
-        because they are unable to afford rent.'
-    buy:
-      help: '&b> &7/ps buy'
-      help_desc: Buy the region you are currently in.
-      not_for_sale: '&cThis region is not for sale.'
-      stop_sell: '&7The region is now not for sale.'
-      sold_buyer: '&7Bought region &b%region%&7 for &b%price%&7 from &b%player%&7.'
-      sold_seller: '&7Sold region &b%region%&7 for &b%price%&7 to &b%player%&7.'
-    sell:
-      help: '&b> &7/ps sell [price|stop]'
-      help_desc: Sell the region you are currently in.
-      rented_out: The region is being rented out! You must stop renting it out to sell.
-      for_sale: '&7The region is now for sale for &b%price%&7.'
