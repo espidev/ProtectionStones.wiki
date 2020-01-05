@@ -9,6 +9,7 @@ Some commands have extra permissions. Please be sure to check out the [[permissi
 | `/ps addowner\|removeowner [playername]` | protectionstones.owners | Use this command to add or remove an owner of your protected region. |
 | `/ps flag [flag] [value\|null\|default]` | protectionstones.flags | Allows players to set their region flags. |
 | `/ps rent [lease\|rent\|stopleasing\|stoprenting]` | protectionstones.rent | Allows players to lease out their own regions, and rent other regions. |
+| `/ps tax` | protectionstones.tax | Allows players to pay and manage tax payments. |
 | `/ps buy` | protectionstones.buysell | Buy the region you are currently in. |
 | `/ps sell [price\|stop]` | protectionstones.buysell | Sell the region you are currently in. | 
 | `/ps hide` | protectionstones.hide | Use this command to hide your protectionstones block. |
