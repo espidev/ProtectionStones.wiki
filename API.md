@@ -1,5 +1,7 @@
 The first beta of the ProtectionStones API is now available on Maven Central! 
 
+Since I don't have much time to write documentation, you can ask questions to me on Discord (EspiDev#2837)
+
 ## Pulling the dependency
 ### Maven
 ```
