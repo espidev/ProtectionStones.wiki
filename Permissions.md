@@ -29,6 +29,7 @@ By default, no permissions are given (except for op).
 | protectionstones.owners | Allows players to add or remove region owners. Allows players to use /ps info owners command. | Yes |
 | protectionstones.members | Allows players to add or remove region members. Allows players to use /ps info members command. | Yes |
 | protectionstones.flags | Allows players to set their region flags. | Yes |
+| protectionstones.flags.edit.[flag] | Set the permission to false for a flag (ex. protectionstones.flags.edit.tnt) so that players cannot edit the flag with /ps flag even if it is on the "allowed_flags" list. | |
 | protectionstones.buysell | Allows players to use /ps buy and /ps sell. | Yes |
 | protectionstones.tax | Allows players to access /ps tax commands. | Yes |
 | protectionstones.rent | Allows players to use /ps rent. | Yes |
