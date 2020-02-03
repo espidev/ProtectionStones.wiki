@@ -23,7 +23,7 @@ Some commands have extra permissions. Please be sure to check out the [[permissi
 | `/ps view` | protectionstones.view | Use this command to turn on or off placement of protection stones blocks. |
 | `/ps unclaim` | protectionstones.unclaim | Use this command to pickup a placed protection stone and remove the region. |
 | `/ps priority [number\|null]` | protectionstones.priority | Use this command to set your region's priority. |
-| `/ps region [list\|remove\|disown]` | protectionstones.region | This is an administrative command, not recommended to be given to players. Use this command to find information or edit other players' (or your own) protected regions. |
+| `/ps region [list\|remove\|disown] [player]` | protectionstones.region | This is an administrative command, not recommended to be given to players. Use this command to find information or edit other players' (or your own) protected regions. |
 | `/ps list [playername (optional)]` | protectionstones.list | List the regions you or another player owns. |
 | `/ps count [playername (optional)]` | protectionstones.count | Count the number you or another player owns. |
 | `/ps merge` | protectionstones.merge | Merge the region you are in into a neighbouring region. |
