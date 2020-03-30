@@ -37,6 +37,6 @@ By default, no permissions are given (except for op).
 | protectionstones.region | Allows players to use the /ps region commands. | No |
 | protectionstones.adjacent.x | Sets the number of non-adjacent regions players can have if "regions_must_be_adjacent" is true. Unlimited with -1. | |
 | protectionstones.admin | This permission allows users to override all ProtectionStones regions and use /ps admin and /ps reload. | No |
-| protectionstones.limit.x | Replace x with a limit for the number of players' placed protection stones (all regions that they own, and the count includes merged regions). If you don't want a limit, do not give this permission. x can only be replaced with an integer number. | |
+| protectionstones.limit.x | Replace x with a limit for the number of players' placed protection stones (includes regions they are added as an owner of). If you don't want a limit, do not give this permission. x can only be replaced with an integer number. | |
 | protectionstones.limit.alias.x | Replace alias with the protection block alias and x with the limit of that protection block the player can place. If you don't want a limit, do not give this permission. x can only be replaced with an integer number. | |
 | protectionstones.superowner | Allows players to override region permissions, and use ps commands without being the owner of a region. | No |
