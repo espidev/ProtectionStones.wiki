@@ -42,6 +42,7 @@ Some commands have extra permissions. Please be sure to check out the [[permissi
 | `/ps admin lastlogons` | protectionstones.admin | List all of the last logons of each player. |
 | `/ps admin stats [player (optional)]` | protectionstones.admin | Show some statistics of the plugin. |
 | `/ps admin recreate` | protectionstones.admin | Recreate all PS regions using radius set in config. |
+| `/ps admin settaxautopayers` | protectionstones.admin | Add a tax autopayer for every region on the server that does not have one. |
 | `/ps admin forcemerge [world]` | protectionstones.admin | Merge overlapping PS regions together if they have the same owners, members and flags. |
 | `/ps admin changeblock [world] [fromblockalias] [toblockalias]` | protectionstones.admin | Change all of the PS blocks of a block type to a different block. Both blocks must be configured in config. |
 | `/ps admin fixregions` | protectionstones.admin | Use this command to correct errors for all of the PS regions in a world. Useful if you have issues with the plugin. |
