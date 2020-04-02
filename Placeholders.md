@@ -63,7 +63,10 @@ economy_tax_payment_time_pretty
 ```
 
 # Player Placeholders
+Refer to the current player with: `%protectionstones_currentplayer_...%`
+
+Replace `...` with the following:
 |  | Description |
 |------------|---|
-| `%protectionstones_currentplayer_global_region_limit%` | The limit of regions the current player can have, or -1 if there is no limit. |
-| `%protectionstones_currentplayer_region_limit_[alias]` | The limit for a specific block type (replace [alias] with the alias of the type). |
+| `global_region_limit` | The limit of regions the current player can have, or -1 if there is no limit. |
+| `region_limit_[alias]` | The limit for a specific block type (replace [alias] with the alias of the type). |
