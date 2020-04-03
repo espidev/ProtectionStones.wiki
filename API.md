@@ -8,7 +8,7 @@ Since I don't have much time to write documentation, you can ask questions to me
 <dependency>
   <groupId>dev.espi</groupId>
   <artifactId>protectionstones</artifactId>
-  <version>2.6.6</version>
+  <version>2.7.0</version>
 </dependency>
 ```
 
@@ -19,7 +19,7 @@ repository {
 }
 ...
 dependencies {
-    compile 'dev.espi:protectionstones:2.6.6'
+    compile 'dev.espi:protectionstones:2.7.0'
 }
 
 ```
