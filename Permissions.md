@@ -8,7 +8,7 @@ By default, no permissions are given (except for op).
 | protectionstones.unclaim | Allow players to unclaim their region using /ps unclaim. | Yes |
 | protectionstones.view | Allows players the use of /ps view. | Yes |
 | protectionstones.info | Allows players the use of /ps info. | Yes |
-| protectionstones.info.others | Allows players the use of /ps info in unowned regions. | No |
+| protectionstones.info.others | Allows players the use of /ps info in unowned regions. | Yes |
 | protectionstones.get | Allows players the use of /ps get. | No, unless a price is set on each PS |
 | protectionstones.give | Allows players the use of /ps give (give protectionstones to others as admin). | No |
 | protectionstones.count | Allows players the use of /ps count. | Yes |
