@@ -1,4 +1,8 @@
-These are user contributed messages.yml files. 
+These are user contributed messages.yml files.
+
+Files translated for older versions will most likely work. There may have been new messages that have been added since then, and would require additional translation. 
+
+If you have translated to a new language, or are upgrading an existing messages.yml on this page, consider opening a GitHub issue so I can update this wiki page!
 
 Thank you to all those that have contributed!
 
