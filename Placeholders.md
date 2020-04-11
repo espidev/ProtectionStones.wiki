@@ -70,3 +70,4 @@ Replace `...` with the following:
 |------------|---|
 | `global_region_limit` | The limit of regions the current player can have, or -1 if there is no limit. |
 | `region_limit_[alias]` | The limit for a specific block type (replace [alias] with the alias of the type). |
+| `total_tax_owed` | The total amount of tax money owed by the player. |
