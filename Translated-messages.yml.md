@@ -1,6 +1,6 @@
 These are user contributed messages.yml files. 
 
-Thank you for all those that have contributed!
+Thank you to all those that have contributed!
 
 <details>
 <summary>Spanish (v2.7.2)</summary>
