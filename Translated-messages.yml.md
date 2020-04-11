@@ -5,6 +5,8 @@ Files translated for older versions will most likely work. There may have been n
 If you have translated to a new language, or are upgrading an existing messages.yml on this page, consider opening a GitHub issue so I can update this wiki page!
 
 Thank you to all those that have contributed!
+* [@DarkColority](https://github.com/DarkColority) (Spanish)
+* Gryffin (Polish)
 
 <details>
 <summary>Spanish (v2.7.2)</summary>
