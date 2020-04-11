@@ -45,5 +45,6 @@ Some commands have extra permissions. Please be sure to check out the [[permissi
 | `/ps admin settaxautopayers` | protectionstones.admin | Add a tax autopayer for every region on the server that does not have one. |
 | `/ps admin forcemerge [world]` | protectionstones.admin | Merge overlapping PS regions together if they have the same owners, members and flags. |
 | `/ps admin changeblock [world] [fromblockalias] [toblockalias]` | protectionstones.admin | Change all of the PS blocks of a block type to a different block. Both blocks must be configured in config. |
+| `/ps admin changeregiontype [world] [fromblocktype] [toblocktype]` | protectionstones.admin | Change the internal type of all PS regions with the [oldtype]. Used for pre 1.13 -> 1.13+ upgrades. |
 | `/ps admin fixregions` | protectionstones.admin | Use this command to correct errors for all of the PS regions in a world. Useful if you have issues with the plugin. |
 | `/ps reload` | protectionstones.admin | Reload the plugin with settings from the config. |
