@@ -457,6 +457,8 @@ psregion:
     the process of being rented out!'
   no_permission_region_type: '&cYou do not have permission to have this region type.'
   hidden: '&7The protection block is now hidden.'
+  must_be_placed_in_existing_region: '&cThis must be placed inside of an existing
+    region!'
 toggle:
   help: '&b> &7/ps toggle'
   help_desc: Use this command to turn on or off placement of protection blocks.
@@ -675,7 +677,7 @@ get:
   gui_block: '&7> &b%alias% &7- %description% (&f$%price%&7)'
   gui_hover: Click to buy a %alias%!
 give:
-  help: '&b> &7/ps give [block] [player]'
+  help: '&b> &7/ps give [block] [player] [amount (optional)]'
   help_desc: Use this command to give a player a protection block.
   given: '&7Gave &b%block%&7 to &b%player%&7.'
   no_inventory_room: '&cThe player does not have enough inventory room.'
