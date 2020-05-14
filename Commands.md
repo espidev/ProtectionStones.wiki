@@ -3,7 +3,7 @@ Some commands have extra permissions. Please be sure to check out the [[permissi
 | Command | Permission | Description |
 | --------------- |:-----------:|:-----------|
 | `/ps get [block]` | protectionstones.get | Get a protection stone. Can be charged with currency set in the config (requires Vault) |
-| `/ps give [block] [player]` | protectionstones.give | Give a protection stone to another player as admin (free). |
+| `/ps give [block] [player] [amount (optional)]` | protectionstones.give | Give a protection stone to another player as admin (free). |
 | `/ps info members\|owners\|flags` | protectionstones.info | Use this command inside a ps region to see more information about it. |
 | `/ps add\|remove [playername]` | protectionstones.members | Use this command to add or remove a member of your protected region. |
 | `/ps addowner\|removeowner [playername]` | protectionstones.owners | Use this command to add or remove an owner of your protected region. |
