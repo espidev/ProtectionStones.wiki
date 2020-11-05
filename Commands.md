@@ -5,7 +5,7 @@ Some commands have extra permissions. Please be sure to check out the [[permissi
 | `/ps get [block]` | protectionstones.get | Get a protection stone. Can be charged with currency set in the config (requires Vault) |
 | `/ps give [block] [player] [amount (optional)]` | protectionstones.give | Give a protection stone to another player as admin (free). |
 | `/ps info members\|owners\|flags` | protectionstones.info | Use this command inside a ps region to see more information about it. |
-| `/ps add\|remove [playername]` | protectionstones.members | Use this command to add or remove a member of your protected region. |
+| `/ps add\|remove [playername]` | protectionstones.members | Use this command to add or remove a member of your protected region. Add -a (`/ps add -a [name]` to add to all regions you own. |
 | `/ps addowner\|removeowner [playername]` | protectionstones.owners | Use this command to add or remove an owner of your protected region. |
 | `/ps flag [flag] [value\|null\|default]` | protectionstones.flags | Allows players to set their region flags. |
 | `/ps rent [lease\|rent\|stopleasing\|stoprenting]` | protectionstones.rent | Allows players to lease out their own regions, and rent other regions. |
