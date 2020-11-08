@@ -33,7 +33,7 @@ By default, no permissions are given (except for op).
 | protectionstones.buysell | Allows players to use /ps buy and /ps sell. | Yes |
 | protectionstones.tax | Allows players to access /ps tax commands. | Yes |
 | protectionstones.rent | Allows players to use /ps rent. | Yes |
-| protectionstones.toggle | Allows players to toggle ProtectionStones placement. | No |
+| protectionstones.toggle | Allows players to toggle ProtectionStones placement for their self. | No |
 | protectionstones.region | Allows players to use the /ps region commands. | No |
 | protectionstones.adjacent.x | Sets the number of non-adjacent regions players can have if "regions_must_be_adjacent" is true. Unlimited with -1. | |
 | protectionstones.admin | This permission allows users to override all ProtectionStones regions and use /ps admin and /ps reload. | No |
