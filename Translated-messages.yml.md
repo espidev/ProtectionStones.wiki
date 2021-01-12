@@ -13,7 +13,9 @@ Thank you to all those that have contributed!
 <details>
 
 <summary>Polish (v2.7.7)</summary>
+
 ```yaml
+cooldown: '&6Warning: &7Poczekaj %time% sekund przed ponownym umieszczeniem!'
 no_such_command: '&cNie ma takiego polecenia. proszę wpisać /ps help po więcej informacji'
 no_access: '&cNie możesz tego tutaj robić.'
 no_room_in_inventory: '&cNie masz wystarczającej ilości miejsca w ekwipunku.'
@@ -368,13 +370,11 @@ merge:
   no_region: '&7Nie ma nakładających się regionów, z którymi można by się połączyć.'
   click_to_merge: Kliknij, aby połączyć %region%!
   auto_merged: '&7Region automatycznie się scalił &b%region%&7.'
-cooldown: '&6Warning: &7Poczekaj %time% sekund przed ponownym umieszczeniem!'
 # by Maatev
 ```
-
 </details>
-<details>
 
+<details>
 <summary>Spanish (v2.7.4)</summary>
 
 ```yaml
