@@ -3,7 +3,7 @@
 
 ```toml
 # Please do not change the config version unless you know what you are doing!
-config_version = 12
+config_version = 13
 uuidupdated = true
 
 # ---------------------------------------------------------------------------------------
@@ -59,6 +59,14 @@ allow_merging_regions = true
 # Whether or not to allow merged regions to have holes in them (merging a bunch of regions in a circle with the inside not protected).
 # This is only checked during the merge process, it will not unmerge regions with holes already.
 allow_merging_holes = true
+
+# Whether when players join, by default they have protection block placement toggled off (equivalent to running /ps toggle)
+default_protection_block_placement_off = false
+
+# If you do not have LuckPerms, ProtectionStones is unable to determine the limits of offline players (since it depends
+# on permissions), and so it requires players to be online. Set this to true if your server does not need limits (and so
+# the check is unnecessary).
+allow_addowner_for_offline_players_without_lp = false
 
 [economy]
     # Set limits on the price for renting. Set to -1 to disable.
@@ -163,6 +171,8 @@ allow_placing_in_wild = true
         "greeting-action &lEntering &b&l%player%'s &f&lprotected area",
         "farewell-action &lLeaving &b&l%player%'s &f&lprotected area",
         "creeper-explosion deny",
+        "wither-damage deny",
+        "ghast-fireball deny",
     ]
 
     # List all the flags that can be set by region owners.
@@ -178,6 +188,8 @@ allow_placing_in_wild = true
         "farewell-action",
         "mob-spawning",
         "creeper-explosion",
+        "wither-damage",
+        "ghast-fireball",
     ]
 
     # Which flags to hide from /ps info
@@ -306,6 +318,13 @@ allow_placing_in_wild = true
     # Set cost for when a protection block is placed (separate from /ps get cost)
     cost_to_place = 0.0
 
+    # Allow protect block item to be smelt in furnaces
+    allow_smelt_item = false
+
+    # Allows the protection block to be used in crafting recipes
+    # You may want it set to false to prevent players decomposing its elements (ex. emerald ore -> emerald)
+    allow_use_in_crafting = false
+
 [player]
     # Whether or not to allow breaking the protection block with a shift-right click
     # Useful if the protection block is unbreakable (bedrock, command block), etc.
@@ -345,18 +364,19 @@ allow_placing_in_wild = true
     # console_command - Execute command by console
     # message - Send message to player or console if applicable (colour support with &)
     # global_message - Send message to all players and console (colour support with &)
+    # console_message - Send message to console (colour support with &)
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # Whether or not to enable event tracking (API events will still be enabled)
     enable = false
 
     # Execute commands when a region is created (ex. player place protection block)
-    # Variables: %player%, %region%, %block_x%, %block_y%, %block_z%
+    # Variables: %player%, %world%, %region%, %block_x%, %block_y%, %block_z%
     on_region_create = [
         'global_message: &l%player% created the region %region%!',
     ]
 
     # Execute commands when a region is destroyed (ex. when player destroy protection block)
-    # Variables: %player%, %region%, %block_x%, %block_y%, %block_z%
+    # Variables: %player%, %world%, %region%, %block_x%, %block_y%, %block_z%
     on_region_destroy = [
         'console_command: say %player% has destroyed region %region%!',
     ]
@@ -459,6 +479,8 @@ psregion:
   hidden: '&7The protection block is now hidden.'
   must_be_placed_in_existing_region: '&cThis must be placed inside of an existing
     region!'
+  already_in_location_is_hidden: '&cA region already exists in this location (is the
+    protection block hidden?)'
 toggle:
   help: '&b> &7/ps toggle'
   help_desc: Use this command to turn on or off placement of protection blocks.
@@ -476,6 +498,8 @@ flag:
   help_desc: Use this command to set a flag in your protected region.
   flag_set: '&b%flag%&7 flag has been set.'
   flag_not_set: '&b%flag%&7 flag has &cnot&7 been set. Check your values again.'
+  flag_prevent_exploit: '&cThis has been disabled to prevent exploits.'
+  flag_prevent_exploit_hover: '&cDisabled for security reasons.'
   gui_header: '&8&m=====&r Flags (click to change) &8&m====='
   gui_hover_set: '&bClick to set.'
   gui_hover_set_text: |-
@@ -668,6 +692,8 @@ addremove:
   help_desc: Use this command to add or remove a member of your protected region.
   owner_help: '&b> &7/ps addowner|removeowner [playername]'
   owner_help_desc: Use this command to add or remove an owner of your protected region.
+  player_reached_limit: '&cThis player has reached their region limit.'
+  player_needs_to_be_online: '&cThe player needs to be online to add them.'
 get:
   help: '&b> &7/ps get [block]'
   help_desc: Use this command to get or purchase a protection block.
@@ -719,6 +745,5 @@ merge:
   no_region: '&7There are no overlapping regions to merge into.'
   click_to_merge: Click to merge with %region%!
   auto_merged: '&7Region automatically merged with &b%region%&7.'
-
 ```
 </details>
