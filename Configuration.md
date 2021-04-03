@@ -3,7 +3,7 @@
 
 ```toml
 # Please do not change the config version unless you know what you are doing!
-config_version = 13
+config_version = 14
 uuidupdated = true
 
 # ---------------------------------------------------------------------------------------
@@ -67,6 +67,12 @@ default_protection_block_placement_off = false
 # on permissions), and so it requires players to be online. Set this to true if your server does not need limits (and so
 # the check is unnecessary).
 allow_addowner_for_offline_players_without_lp = false
+
+[admin]
+    # Whether /ps admin cleanup remove should delete regions that have members, but don't have owners (after inactive
+    # owners are removed).
+    # Regions that have no owners or members will be deleted regardless.
+    cleanup_delete_regions_with_members_but_no_owners = true
 
 [economy]
     # Set limits on the price for renting. Set to -1 to disable.
@@ -259,6 +265,7 @@ allow_placing_in_wild = true
     # Specify the custom crafting recipe below
     # You must fill the item spots with names from here: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html
     # You can also use other protection stone items as ingredients in the recipe, in the format PROTECTION_STONES:alias
+    # Make sure that you set allow_use_in_crafting for that block to true, or else you can't use it in crafting
     # If you want air, you can just leave the spot as ""
     custom_recipe = [
         ["", "STONE", ""],
@@ -322,7 +329,7 @@ allow_placing_in_wild = true
     allow_smelt_item = false
 
     # Allows the protection block to be used in crafting recipes
-    # You may want it set to false to prevent players decomposing its elements (ex. emerald ore -> emerald)
+    # You may want it set to false to prevent players decomposing its elements
     allow_use_in_crafting = false
 
 [player]
@@ -407,6 +414,8 @@ help_next: '&7Do /ps help %page% to go to the next page!'
 command_requires_player_name: '&cThis command requires a player name.'
 no_permission_toggle: '&cYou don''t have permission to use the toggle command.'
 no_permission_create: '&cYou don''t have permission to place a protection block.'
+no_permission_create_specific: '&cYou don''t have permission to place this protection
+  block type.'
 no_permission_destroy: '&cYou don''t have permission to destroy a protection block.'
 no_permission_members: '&cYou don''t have permission to use member commands.'
 no_permission_owners: '&cYou don''t have permission to use owner commands.'
@@ -481,6 +490,10 @@ psregion:
     region!'
   already_in_location_is_hidden: '&cA region already exists in this location (is the
     protection block hidden?)'
+  cannot_remove_yourself_last_owner: '&cYou cannot remove yourself as you are the
+    last owner.'
+  cannot_remove_yourself_all_regions: '&cYou cannot remove yourself from all of your
+    regions at once, for safety reasons.'
 toggle:
   help: '&b> &7/ps toggle'
   help_desc: Use this command to turn on or off placement of protection blocks.
