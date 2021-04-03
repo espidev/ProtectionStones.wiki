@@ -72,3 +72,8 @@ Replace `...` with the following:
 | `region_limit_[alias]` | The limit for a specific block type (replace [alias] with the alias of the type). |
 | `total_tax_owed` | The total amount of tax money owed by the player. |
 | `num_of_owned_regions` | The number of regions the player owns. |
+| `num_of_owned_regions_[world]` | The number of regions the player owns in a world (replace [world] with the world name). |
+| `num_of_accessible_regions` | The number of regions the player owns or is a member of. |
+| `num_of_accessible_regions_[world]` | The number of regions the player owns or is a member of in a world (replace [world] with the world name). |
+| `owned_regions_ids_[world]` | Lists the IDs of all of the regions the player owns in a world, separated by ", ". |
+| `accessible_regions_ids_[world]` | Lists the IDs of all of the regions the player owns or is a member of in a world, separated by ", ". |
