@@ -10,7 +10,7 @@ Also be sure to add the WorldGuard API as well [here](https://worldguard.engineh
 <dependency>
   <groupId>dev.espi</groupId>
   <artifactId>protectionstones</artifactId>
-  <version>2.8.0</version>
+  <version>2.8.2</version>
 </dependency>
 ```
 
@@ -21,7 +21,7 @@ repository {
 }
 ...
 dependencies {
-    compile 'dev.espi:protectionstones:2.8.0'
+    compile 'dev.espi:protectionstones:2.8.2'
 }
 
 ```
