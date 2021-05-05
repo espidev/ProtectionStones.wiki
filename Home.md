@@ -1,5 +1,3 @@
-<img src="https://www.spigotmc.org/attachments/protectionstones-png.616658/"></img>
-
 ## Welcome to the ProtectionStones wiki!
 Click the items on the sidebar to view detailed information.
 
