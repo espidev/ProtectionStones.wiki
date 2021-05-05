@@ -1,6 +1,6 @@
 Welcome to the ProtectionStones API page!
 
-Since I don't have much time to write documentation, you can ask questions to me on Discord (EspiDev#2837)
+Since I don't have much time to write documentation, you can ask questions to me on the MOSS Discord: https://discord.gg/PHpuzZS
 
 ## Pulling the dependency
 Also be sure to add the WorldGuard API as well [here](https://worldguard.enginehub.org/en/latest/developer/dependency/).
