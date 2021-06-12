@@ -3,7 +3,7 @@
 
 ```toml
 # Please do not change the config version unless you know what you are doing!
-config_version = 14
+config_version = 15
 uuidupdated = true
 
 # ---------------------------------------------------------------------------------------
@@ -92,6 +92,7 @@ allow_addowner_for_offline_players_without_lp = false
 
     # Notify players of outstanding tax payments for the regions they own.
     tax_message_on_join = true
+
 ```
 </details>
 
@@ -200,6 +201,7 @@ allow_placing_in_wild = true
 
     # Which flags to hide from /ps info
     hidden_flags_from_info = [
+        "ps-name",
         "ps-merged-regions",
         "ps-merged-regions-types",
         "ps-block-material",
@@ -387,6 +389,7 @@ allow_placing_in_wild = true
     on_region_destroy = [
         'console_command: say %player% has destroyed region %region%!',
     ]
+
 ```
 </details>
 
@@ -608,23 +611,24 @@ info:
   help: '&b> &7/ps info members|owners|flags'
   help_desc: Use this command inside a ps region to see more information about it.
   header: '&8&m=====&r PS Info &8&m====='
-  type: '&9Type: &7'
+  type2: '&9Type: &7%type%'
   may_be_merged: (may be merged with other types)
-  merged: '&9Merged regions: &7'
-  members: '&9Members: &7'
+  merged2: '&9Merged regions: &7%merged%'
+  members2: '&9Members: &7%members%'
   no_members: '&c(no members)'
-  owners: '&9Owners: &7'
+  owners2: '&9Owners: &7%owners%'
   no_owners: '&c(no owners)'
-  flags: '&9Flags: &7'
-  region: '&9Region: &b'
-  priority: '&9Priority: &b'
-  parent: '&9Parent: &b'
-  bounds: '&9Bounds: &b'
-  seller: '&9Seller: &7'
-  price: '&9Price: &7'
-  tenant: '&9Tenant: &7'
-  landlord: '&9Landlord: &7'
-  rent: '&9Rent: &7'
+  flags2: '&9Flags: &7%flags%'
+  no_flags: (none)
+  region2: '&9Region: &b%region%'
+  priority2: '&9Priority: &b%priority%'
+  parent2: '&9Parent: &b%parentregion%'
+  bounds2: '&9Bounds: &b%bounds%'
+  seller2: '&9Seller: &7%seller%'
+  price2: '&9Price: &7%price%'
+  tenant2: '&9Tenant: &7%tenant%'
+  landlord2: '&9Landlord: &7%landlord%'
+  rent2: '&9Rent: &7%rent%'
   available_for_sale: '&bRegion available for sale!'
   available_for_rent: '&bRegion available for rent!'
 priority:
@@ -730,6 +734,8 @@ list:
   header: '&8&m=====&r %player%''s Regions &8&m====='
   owner: '&7Owner of:'
   member: '&7Member of:'
+  no_regions: '&7You currently do not own and are not a member of any regions.'
+  no_regions_player: '&b%player% &7does not own and is not a member of any regions.'
 name:
   help: '&b> &7/ps name [name|none]'
   help_desc: Use this command to give a nickname to your region, to make identifying
@@ -758,5 +764,6 @@ merge:
   no_region: '&7There are no overlapping regions to merge into.'
   click_to_merge: Click to merge with %region%!
   auto_merged: '&7Region automatically merged with &b%region%&7.'
+
 ```
 </details>
