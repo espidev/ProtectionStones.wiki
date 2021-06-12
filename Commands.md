@@ -47,4 +47,5 @@ Some commands have extra permissions. Please be sure to check out the [[permissi
 | `/ps admin changeblock [world] [fromblockalias] [toblockalias]` | protectionstones.admin | Change all of the PS blocks of a block type to a different block. Both blocks must be configured in config. |
 | `/ps admin changeregiontype [world] [fromblocktype] [toblocktype]` | protectionstones.admin | Change the internal type of all PS regions of a certain type. Useful for error correction. |
 | `/ps admin fixregions` | protectionstones.admin | Use this command to correct errors for all of the PS regions in a world. Useful if you have issues with the plugin. |
+| `/ps admin debug` | protectionstones.admin | Toggles debug mode in the plugin. |
 | `/ps reload` | protectionstones.admin | Reload the plugin with settings from the config. |
