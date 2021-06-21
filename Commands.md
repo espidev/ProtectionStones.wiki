@@ -19,7 +19,7 @@ Some commands have extra permissions. Please be sure to check out the [[permissi
 | `/ps home [name/id (optional)]` | protectionstones.home | Teleports you to one of your owned protected regions. |
 | `/ps sethome` | protectionstones.sethome | Set the home location of an owned region. |
 | `/ps tp [id/player] [num (optional)]` | protectionstones.tp | Teleports you to a region, or one of a given player's regions. |
-| `/ps toggle` | protectionstones.toggle | Use this command to turn on or off placement of protection stones blocks for yourself. |
+| `/ps toggle|on|off` | protectionstones.toggle | Use this command to turn on or off placement of protection stones blocks for yourself. |
 | `/ps view` | protectionstones.view | Use this command to view the region's boundaries. |
 | `/ps unclaim` | protectionstones.unclaim | Use this command to pickup a placed protection stone and remove the region. |
 | `/ps priority [number\|null]` | protectionstones.priority | Use this command to set your region's priority. |
