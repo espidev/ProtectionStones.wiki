@@ -498,7 +498,7 @@ psregion:
   cannot_remove_yourself_all_regions: '&cYou cannot remove yourself from all of your
     regions at once, for safety reasons.'
 toggle:
-  help: '&b> &7/ps toggle'
+  help: '&b> &7/ps toggle|on|off'
   help_desc: Use this command to turn on or off placement of protection blocks.
   toggle_on: '&bProtection block placement turned on.'
   toggle_off: '&bProtection block placement turned off.'
