@@ -32,7 +32,7 @@ You can access the JavaDocs [here.](https://jdps.espi.dev)
 
 ## Getting started
 
-The ProtectionStones API is mainly an addon for the WorldGuard API, providing developers access to ProtectionStones specific features as well.
+The ProtectionStones API is mainly an addon for the [WorldGuard API](https://worldguard.enginehub.org/en/latest/developer/), providing developers access to ProtectionStones specific features as well.
 
 ### Classes of interest
 
