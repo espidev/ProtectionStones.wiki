@@ -15,7 +15,7 @@ Thank you to all those that have contributed!
 
 <summary>Russian (v2.8.5)</summary>
 
-[messages.yml](https://pastebin.com/gEmCeCeK)
+[messages.yml](https://pastebin.com/3VVnNi5u)
 
 [config.toml](https://pastebin.com/NBejCF1L)
 
