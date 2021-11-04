@@ -7,6 +7,7 @@ By default, no permissions are given (except for op).
 | protectionstones.merge | Allow players to merge their regions with other regions they own. | Yes |
 | protectionstones.unclaim | Allow players to unclaim their region using /ps unclaim. | Yes |
 | protectionstones.view | Allows players the use of /ps view. | Yes |
+| protectionstones.view.others | Allows players the use of /ps view in unowned regions. | Yes |
 | protectionstones.info | Allows players the use of /ps info. | Yes |
 | protectionstones.info.others | Allows players the use of /ps info in unowned regions. | Yes |
 | protectionstones.get | Allows players the use of /ps get. | No, unless a price is set on each PS |
