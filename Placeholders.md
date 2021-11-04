@@ -77,3 +77,5 @@ Replace `...` with the following:
 | `num_of_accessible_regions_[world]` | The number of regions the player owns or is a member of in a world (replace [world] with the world name). |
 | `owned_regions_ids_[world]` | Lists the IDs of all of the regions the player owns in a world, separated by ", ". |
 | `accessible_regions_ids_[world]` | Lists the IDs of all of the regions the player owns or is a member of in a world, separated by ", ". |
+| `owned_regions_names_[world]` | Lists the name or IDs of all of the regions the player owns in a world, separated by ", ". |
+| `accessible_regions_names_[world]` | Lists the name or IDs of all of the regions the player owns or is a member of in a world, separated by ", ". |
