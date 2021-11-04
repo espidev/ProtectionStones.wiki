@@ -35,8 +35,8 @@ Some commands have extra permissions. Please be sure to check out the [[permissi
 | `/ps admin help` | protectionstones.admin | Shows the help menu. |
 | `/ps admin version` | protectionstones.admin | Show the version number of the plugin. |
 | `/ps admin hide\|unhide` | protectionstones.admin | Hide or unhide all of the protection stone blocks in the world you are in. |
-| `/ps admin cleanup remove [-t typealias (optional)] [days] [world (console)]` | protectionstones.admin | Remove inactive players that haven't joined within the last [days] days from protected regions in the world you are in (or specified). Then, remove any regions with no owners left. |
-| `/ps admin cleanup disown [-t typealias (optional)] [days] [world (console)]` | protectionstones.admin | Remove inactive players that haven't joined within the last [days] days from protected regions in the world you are in (or specified). |
+| `/ps admin cleanup remove [-t typealias (optional)] [days] [world (console)]` | protectionstones.admin | Removes regions where all of the owners have not joined within the past # of [days]. It is configurable in config.toml to prevent deleting the region if the members have been active. |
+| `/ps admin cleanup preview [-t typealias (optional)] [days] [world (console)]` | protectionstones.admin | Preview which regions would be deleted if the remove command was run. Dumps the region list to a file. |
 | `/ps admin flag [world] [flag] [value\|null\|default]` | protectionstones.admin | Set a flag for all protection stone regions in a world. |
 | `/ps admin lastlogon [player]` | protectionstones.admin | Get the last time a player logged on. |
 | `/ps admin lastlogons` | protectionstones.admin | List all of the last logons of each player. |
