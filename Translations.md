@@ -13,6 +13,14 @@ Thank you to all those that have contributed!
 
 <details>
 
+<summary>Russian (v2.9.0)</summary>
+
+[messages.yml](https://pastebin.com/pCqz6Ucw)
+
+[block1.toml](https://pastebin.com/yXBp6nGJ)
+
+[config.toml](https://pastebin.com/dx2FEr2m)
+
 <summary>Russian (v2.8.5)</summary>
 
 [messages.yml](https://pastebin.com/3VVnNi5u)
