@@ -13,6 +13,14 @@ Thank you to all those that have contributed!
 
 <details>
 
+<summary>French (v2.9.1)</summary>
+
+[messages.yml](https://pastebin.com/uiZwTsXb)
+
+</details>
+
+<details>
+
 <summary>Russian (v2.9.0)</summary>
 
 [messages.yml](https://pastebin.com/pCqz6Ucw)
