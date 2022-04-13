@@ -17,7 +17,7 @@ Thank you to all those that have contributed!
 
 <summary>Romanian (v2.9.1)</summary>
 
-[messages.yml](https://pastebin.com/HJZRgvDj)
+[messages.yml](https://pastebin.com/tcqN0har)
 
 </details>
 
