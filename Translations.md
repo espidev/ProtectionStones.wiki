@@ -15,6 +15,14 @@ Thank you to all those that have contributed!
 
 <details>
 
+<summary>Romanian (v2.9.1)</summary>
+
+[messages.yml](https://pastebin.com/HJZRgvDj)
+
+</details>
+
+<details>
+
 <summary>Hungarian (v2.9.1)</summary>
 
 [messages.yml](https://pastebin.com/VLJWAtb0)
