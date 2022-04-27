@@ -79,3 +79,4 @@ Replace `...` with the following:
 | `accessible_regions_ids_[world]` | Lists the IDs of all of the regions the player owns or is a member of in a world, separated by ", ". |
 | `owned_regions_names_[world]` | Lists the name or IDs of all of the regions the player owns in a world, separated by ", ". |
 | `accessible_regions_names_[world]` | Lists the name or IDs of all of the regions the player owns or is a member of in a world, separated by ", ". |
+| `protection_placing_enabled` | Whether the player has protection block placing enabled (using /ps on|off or /ps toggle) |
