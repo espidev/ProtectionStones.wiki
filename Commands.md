@@ -21,7 +21,7 @@ Some commands have extra permissions. Please be sure to check out the [[permissi
 | `/ps tp [id/player] [num (optional)]` | protectionstones.tp | Teleports you to a region, or one of a given player's regions. |
 | `/ps toggle\|on\|off` | protectionstones.toggle | Use this command to turn on or off placement of protection stones blocks for yourself. |
 | `/ps view` | protectionstones.view | Use this command to view the region's boundaries. |
-| `/ps unclaim` | protectionstones.unclaim | Use this command to pickup a placed protection stone and remove the region. |
+| `/ps unclaim [id (optional)]` | protectionstones.unclaim | Use this command to pickup a placed protection stone and remove the region. |
 | `/ps priority [number\|null]` | protectionstones.priority | Use this command to set your region's priority. |
 | `/ps region [list\|remove\|disown] [player]` | protectionstones.region | This is an administrative command, not recommended to be given to players. Use this command to find information or edit other players' (or your own) protected regions. |
 | `/ps list [playername (optional)]` | protectionstones.list | List the regions you or another player owns. |
