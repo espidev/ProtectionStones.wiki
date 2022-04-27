@@ -97,7 +97,6 @@ allow_home_teleport_for_members = true
     # Notify players of outstanding tax payments for the regions they own.
     tax_message_on_join = true
 
-
 ```
 </details>
 
@@ -146,6 +145,10 @@ prevent_block_place_in_restricted_world = true
 # Whether or not to allow the block to be placed in the wild.
 # If set to false, the protection block can only be placed in existing regions.
 allow_placing_in_wild = true
+
+# Whether or not to allow the block to bypass the WorldGuard passthrough flag.
+# This allows the protection block to be placed even if WorldGuard prevents block placing in the wild.
+placing_bypasses_wg_passthrough = true
 
 [region]
     # Minimum distance between claims (that aren't owned by the same owner), measured from the protection block to the edge of another region
@@ -262,6 +265,9 @@ allow_placing_in_wild = true
         "&6(⌐■_■)ノ♪ Nobody's going to touch my stuff!",
     ]
 
+    # Whether the item should have an "glow/enchant" effect look when in a player's inventory.
+    enchanted_effect = false
+
     # Add price when using /ps get
     # Must have compatible economy plugin (requires Vault, ie. Essentials)
     # Must be a decimal (ex. not 10, but 10.0)
@@ -302,7 +308,7 @@ allow_placing_in_wild = true
     tenant_rent_role = "member"
 
     # Should the landlords of rented out regions still be an owner while it is rented out?
-    landlord_still_owner = true
+    landlord_still_owner = false
 
 [behaviour]
     # Hide protection stone right away when placed?
