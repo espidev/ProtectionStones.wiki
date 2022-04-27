@@ -6,6 +6,7 @@ By default, no permissions are given (except for op).
 | protectionstones.destroy | Allow players to remove their own protected regions (block break). | Yes |
 | protectionstones.merge | Allow players to merge their regions with other regions they own. | Yes |
 | protectionstones.unclaim | Allow players to unclaim their region using /ps unclaim. | Yes |
+| protectionstones.unclaim.remote | Allow players to unclaim their regions using /ps unclaim [region-id] | No |
 | protectionstones.view | Allows players the use of /ps view. | Yes |
 | protectionstones.view.others | Allows players the use of /ps view in unowned regions. | Yes |
 | protectionstones.info | Allows players the use of /ps info. | Yes |
