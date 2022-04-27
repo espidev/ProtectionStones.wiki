@@ -451,6 +451,8 @@ no_permission_tp: §cYou do not have permission to teleport to other players' pr
   blocks.
 no_permission_home: §cYou do not have permission to teleport to your protection blocks.
 no_permission_unclaim: §cYou do not have permission to use the unclaim command.
+no_permission_unclaim_remote: §cYou do not have permission to use the unclaim remote
+  command.
 no_permission_view: §cYou do not have permission to use the view command.
 no_permission_give: §cYou do not have permission to use the give command.
 no_permission_get: §cYou do not have permission to use the get command.
@@ -678,6 +680,7 @@ home:
 unclaim:
   help: §b> §7/ps unclaim
   help_desc: Use this command to pickup a placed protection stone and remove the region.
+  header: §8§m=====§r Unclaim (click to unclaim) §8§m=====
 view:
   help: §b> §7/ps view
   help_desc: Use this command to view the borders of a protected region.
