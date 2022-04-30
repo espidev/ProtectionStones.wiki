@@ -10,7 +10,7 @@ Also be sure to add the WorldGuard API as well [here](https://worldguard.engineh
 <dependency>
   <groupId>dev.espi</groupId>
   <artifactId>protectionstones</artifactId>
-  <version>2.10.0</version>
+  <version>2.10.1</version>
 </dependency>
 ```
 
