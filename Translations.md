@@ -5,6 +5,7 @@ Files translated for older versions will most likely work. There may have been n
 If you have translated to a new language, or are upgrading an existing messages.yml on this page, consider opening a GitHub issue so I can update this wiki page!
 
 Thank you to all those that have contributed!
+* zFoxy#1717 (Spanish v2.10.1)
 * [@Victor75007](https://github.com/Victor75007) (Hungarian v2.9.1)
 * Fire_Link (French v2.9.1)
 * [@RedAngel14Dev](https://github.com/RedAngel14Dev) (Spanish v2.8.1)
@@ -12,6 +13,14 @@ Thank you to all those that have contributed!
 * [@rambo-bob](https://github.com/rambo-bob) (Spanish v2.7.4)
 * [@DarkColority](https://github.com/DarkColority) (Spanish v2.7.2)
 * Gryffin (Polish v2.6.10)
+
+<details>
+
+<summary>Spanish (v2.10.1)</summary>
+
+[messages.yml](https://pastebin.com/sMdri4JX)
+
+</details>
 
 <details>
 
