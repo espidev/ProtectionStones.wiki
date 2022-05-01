@@ -16,7 +16,7 @@ Thank you to all those that have contributed!
 
 <details>
 
-<summary>Spanish (v2.10.1)</summary>
+<summary>Español / Spanish (v2.10.1)</summary>
 
 [messages.yml](https://pastebin.com/sMdri4JX)
 
@@ -24,7 +24,7 @@ Thank you to all those that have contributed!
 
 <details>
 
-<summary>Romanian (v2.9.1)</summary>
+<summary>Limba Română / Romanian (v2.9.1)</summary>
 
 [messages.yml](https://pastebin.com/tcqN0har)
 
@@ -32,7 +32,7 @@ Thank you to all those that have contributed!
 
 <details>
 
-<summary>Hungarian (v2.9.1)</summary>
+<summary>Magyar nyelv / Hungarian (v2.9.1)</summary>
 
 [messages.yml](https://pastebin.com/VLJWAtb0)
 
@@ -40,7 +40,7 @@ Thank you to all those that have contributed!
 
 <details>
 
-<summary>French (v2.9.1)</summary>
+<summary>Français / French (v2.9.1)</summary>
 
 [messages.yml](https://pastebin.com/uiZwTsXb)
 
@@ -48,7 +48,7 @@ Thank you to all those that have contributed!
 
 <details>
 
-<summary>Russian (v2.9.0)</summary>
+<summary>Pусский / Russian (v2.9.0)</summary>
 
 [messages.yml](https://pastebin.com/pCqz6Ucw)
 
@@ -60,7 +60,7 @@ Thank you to all those that have contributed!
 
 <details>
 
-<summary>Russian (v2.8.5)</summary>
+<summary>Pусский / Russian (v2.8.5)</summary>
 
 [messages.yml](https://pastebin.com/3VVnNi5u)
 
@@ -72,7 +72,7 @@ Thank you to all those that have contributed!
 
 <details>
 
-<summary>Spanish (v2.8.1)</summary>
+<summary>Español / Spanish (v2.8.1)</summary>
 
 ```yaml
 cooldown: '&6Cuidado: &7Por favor, espera %time% antes de ponerla de nuevo!'
@@ -412,7 +412,7 @@ merge:
 
 <details>
 
-<summary>Polish (v2.7.7)</summary>
+<summary>Polski / Polish (v2.7.7)</summary>
 
 ```yaml
 cooldown: '&6Warning: &7Poczekaj %time% sekund przed ponownym umieszczeniem!'
@@ -775,7 +775,7 @@ merge:
 </details>
 
 <details>
-<summary>Spanish (v2.7.4)</summary>
+<summary>Español / Spanish (v2.7.4)</summary>
 
 ```yaml
 cooldown: '&6Cuidado: &7Por favor, espera %time% antes de ponerla de nuevo!'
@@ -1105,7 +1105,7 @@ merge:
 </details>
 <details>
 
-<summary>Spanish (v2.7.2)</summary>
+<summary>Español / Spanish (v2.7.2)</summary>
 
 ```yaml
 cooldown: '&6Cuidado: &7Por favor espera %time% antes de ponerla de nuevo!'
@@ -1456,7 +1456,7 @@ merge:
 </details>
 
 <details>
-<summary>Polish (v2.6.10) </summary>
+<summary>Polski / Polish (v2.6.10) </summary>
 
 ```yaml
 cooldown: '&6Uwaga: &7Prosze odczekać %time% przed ponownym postawieniem!'
