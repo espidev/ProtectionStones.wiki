@@ -18,7 +18,7 @@ Thank you to all those that have contributed!
 
 <summary>Español / Spanish (v2.10.1)</summary>
 
-[messages.yml](https://pastebin.com/sMdri4JX)
+[messages.yml](https://pastebin.com/whfvnbFV)
 
 </details>
 
@@ -26,7 +26,7 @@ Thank you to all those that have contributed!
 
 <summary>Limba Română / Romanian (v2.9.1)</summary>
 
-[messages.yml](https://pastebin.com/tcqN0har)
+[messages.yml](https://pastebin.com/1FZmq2SM)
 
 </details>
 
