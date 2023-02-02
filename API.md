@@ -11,6 +11,7 @@ Also be sure to add the WorldGuard API as well [here](https://worldguard.engineh
   <groupId>dev.espi</groupId>
   <artifactId>protectionstones</artifactId>
   <version>2.10.2</version>
+  <scope>provided</scope>
 </dependency>
 ```
 
