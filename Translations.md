@@ -5,6 +5,7 @@ Files translated for older versions will most likely work. There may have been n
 If you have translated to a new language, or are upgrading an existing messages.yml on this page, consider opening a GitHub issue so I can update this wiki page!
 
 Thank you to all those that have contributed!
+* [@l3lack5hine](https://github.com/l3lack5hine) (Thai v2.10.3)
 * [@notsapinho](https://github.com/notsapinho) (Portuguese v2.10.3)
 * zFoxy#1717 (Spanish v2.10.1)
 * [@Victor75007](https://github.com/Victor75007) (Hungarian v2.9.1)
@@ -14,6 +15,14 @@ Thank you to all those that have contributed!
 * [@rambo-bob](https://github.com/rambo-bob) (Spanish v2.7.4)
 * [@DarkColority](https://github.com/DarkColority) (Spanish v2.7.2)
 * Gryffin (Polish v2.6.10)
+
+<details>
+
+<summary>ภาษาไทย / Thai (v2.10.3)</summary>
+
+[messages.yml](https://pastebin.com/Q7nHnV52)
+
+</details>
 
 <details>
 
