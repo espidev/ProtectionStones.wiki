@@ -1,4 +1,3 @@
-## Welcome to the ProtectionStones wiki!
-Click the items on the sidebar to view detailed information.
+The documentation has moved!
 
-View the Spigot page [here](https://www.spigotmc.org/resources/protectionstones-updated-for-1-13-1-16-wg7.61797/).
+See [espidev.gitbook.io/protectionstones](https://espidev.gitbook.io/protectionstones)
